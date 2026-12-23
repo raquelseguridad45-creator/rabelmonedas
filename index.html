@@ -277,12 +277,35 @@
     alert('Comparte tu enlace con amigos para sumar referidos verificados.');
   }
 
-  function connectTon() {
-    alert('🔗 Próximamente: Conexión directa con billetera TON.');
-  }
+  let tonConnectUI = null;
+loadSdk('https://'+' unpkg.com' +'@tonconnect/'+'ui@latest/dist/tonconnect-ui.min.js', () => {
+    tonConnectUI = new TONConnectUI.TonConnectUI({
+        manifestUrl: 'https://' + 'raquelseguridad45-creator.github.io/' + 'rabelmonedas/tonconnect-manifest.json'
+    });
+});
+
+async function connectTon() {
+    if (!tonConnectUI) {
+        alert('Cargando billetera TON, intenta en un segundo...');
+        return;
+    }
+    await tonConnectUI.openModal();
+}
+  
+  
+
+
+
+        
+        
+    
+  
+
+  
+    
 
   function buyWithStars() {
-    alert('⭐ Próximamente: Pagos integrados con Telegram Stars.');
+    alert('⭐ Próximamente: Pagos integrados con Telegram Stars.')
   }
 
   updateUI();

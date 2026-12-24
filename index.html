@@ -1,215 +1,259 @@
+
+
 ```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CazaMonedas</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      min-height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column;
-      color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
+
     .header {
-      z-index: 10; display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 18px; background: rgba(15, 23, 42, 0.85);
-      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 10;
     }
-    .score-box { display: flex; align-items: center; gap: 6px; color: #fbbf24; font-size: 22px; font-weight: 800; }
+
+    .score-box {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .invite-btn {
-      padding: 8px 14px; border: 0; border-radius: 20px; color: #fff;
       background: linear-gradient(135deg, #3b82f6, #2563eb);
-      box-shadow: 0 4px 12px rgba(37,99,235,.4); font-size: 13px; font-weight: 700; cursor: pointer;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
     }
-    .invite-btn:active { transform: scale(.95); }
-    #game-area { position: relative; flex: 1; width: 100%; overflow: hidden; touch-action: manipulation; }
-    .coin, .bomb {
-      position: absolute; display: flex; align-items: center; justify-content: center;
-      border-radius: 50%; cursor: pointer; touch-action: none;
+
+    .invite-btn:active {
+      transform: scale(0.95);
     }
+
+    #game-area {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
     .coin {
-      width: 58px; height: 58px; border: 3px solid #fef08a; color: #78350f;
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fde047, #f59e0b);
-      box-shadow: 0 0 18px rgba(251,191,36,.7); font-size: 26px; font-weight: 900;
+      border: 3px solid #fef08a;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: #78350f;
+      cursor: pointer;
     }
+
     .bomb {
-      width: 54px; height: 54px; border: 2px solid #ef4444;
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #475569, #0f172a);
-      box-shadow: 0 0 15px rgba(239,68,68,.6); font-size: 26px;
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
     }
+
     .float-text {
-      position: absolute; z-index: 5; pointer-events: none; font-size: 20px; font-weight: 900;
-      animation: floatUp .7s ease-out forwards;
+      position: absolute;
+      font-weight: 900;
+      font-size: 20px;
+      pointer-events: none;
+      animation: floatUp 0.7s ease-out forwards;
     }
+
     @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-45px) scale(1.2); }
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(1.2);
+      }
     }
+
     #toast {
-      position: fixed; z-index: 50; bottom: 24px; left: 50%; padding: 10px 20px;
-      border-radius: 25px; color: #fff; background: #10b981; font-size: 14px;
-      font-weight: 700; opacity: 0; pointer-events: none; transform: translateX(-50%);
-      transition: opacity .3s; white-space: nowrap;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 50;
     }
   </style>
 </head>
-<body>
-  <header class="header">
-    <div class="score-box">🪙 <span id="score">0</span></div>
-    <button class="invite-btn" id="invite-button" type="button">👥 Invitar (+50)</button>
-  </header>
 
-  <main id="game-area" aria-label="Área del juego"></main>
-  <div id="toast" role="status">¡Enlace copiado! Compártelo</div>
+<body>
+  <div class="header">
+    <div class="score-box">🪙 <span id="score">0</span></div>
+    <button class="invite-btn" onclick="inviteFriend()">👥 Invitar amigos</button>
+  </div>
+
+  <div id="game-area"></div>
+  <div id="toast">¡Enlace copiado! Compártelo</div>
 
   <script>
-    "use strict";
+    const tg = window.Telegram.WebApp;
+    tg.expand();
 
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    const user = tg.initDataUnsafe?.user;
+    const userId = user ? user.id : "invitado";
 
-    const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-    const userId = user && user.id ? String(user.id) : "invitado";
-    const storageKey = "cazamonedas_score_" + userId;
+    let score = parseInt(localStorage.getItem("cazamonedas_score_" + userId)) || 0;
     const scoreEl = document.getElementById("score");
     const gameArea = document.getElementById("game-area");
-    const toast = document.getElementById("toast");
-    const inviteButton = document.getElementById("invite-button");
-
-    let savedScore = 0;
-    try {
-      savedScore = Number.parseInt(localStorage.getItem(storageKey), 10) || 0;
-    } catch (error) {
-      console.warn("No se pudo leer el puntaje guardado:", error);
-    }
-
-    let score = Math.max(0, savedScore);
-    scoreEl.textContent = String(score);
+    scoreEl.textContent = score;
 
     function updateScore(amount, x, y, color) {
       score = Math.max(0, score + amount);
-      scoreEl.textContent = String(score);
+      scoreEl.textContent = score;
+      localStorage.setItem("cazamonedas_score_" + userId, score);
 
-      try {
-        localStorage.setItem(storageKey, String(score));
-      } catch (error) {
-        console.warn("No se pudo guardar el puntaje:", error);
-      }
-
-      if (tg && tg.HapticFeedback) {
-        try {
-          if (amount > 0) tg.HapticFeedback.impactOccurred("light");
-          else tg.HapticFeedback.notificationOccurred("error");
-        } catch (error) {
-          console.warn("No se pudo activar la vibración:", error);
+      if (tg.HapticFeedback) {
+        if (amount > 0) {
+          tg.HapticFeedback.impactOccurred("light");
+        } else {
+          tg.HapticFeedback.notificationOccurred("error");
         }
       }
 
-      const text = document.createElement("div");
-      text.className = "float-text";
-      text.style.left = Math.max(0, x) + "px";
-      text.style.top = Math.max(0, y) + "px";
-      text.style.color = color;
-      text.textContent = amount > 0 ? "+" + amount : String(amount);
-      gameArea.appendChild(text);
-      window.setTimeout(() => text.remove(), 700);
+      const txt = document.createElement("div");
+      txt.className = "float-text";
+      txt.style.left = x + "px";
+      txt.style.top = y + "px";
+      txt.style.color = color;
+      txt.textContent = amount > 0 ? "+" + amount : amount;
+      gameArea.appendChild(txt);
+      setTimeout(() => txt.remove(), 700);
     }
 
     function spawnItem() {
-      const areaWidth = gameArea.clientWidth;
-      if (areaWidth <= 0 || gameArea.clientHeight <= 0) return;
-
-      const isBomb = Math.random() < .22;
+      const isBomb = Math.random() < 0.22;
       const item = document.createElement("div");
-      const itemSize = isBomb ? 54 : 58;
       item.className = isBomb ? "bomb" : "coin";
       item.textContent = isBomb ? "💣" : "$";
-      item.setAttribute("aria-label", isBomb ? "Bomba" : "Moneda");
 
-      const maxX = Math.max(0, areaWidth - itemSize);
-      item.style.left = Math.floor(Math.random() * (maxX + 1)) + "px";
-      item.style.top = -itemSize + "px";
+      const maxX = Math.max(10, gameArea.clientWidth - 65);
+      const startX = Math.max(10, Math.floor(Math.random() * maxX));
+      item.style.left = startX + "px";
+      item.style.top = "-65px";
       gameArea.appendChild(item);
 
-      let posY = -itemSize;
-      let caught = false;
+      let posY = -65;
       const speed = 3.2 + Math.random() * 2.8;
 
-      const fallTimer = window.setInterval(() => {
-        if (!item.isConnected) {
-          window.clearInterval(fallTimer);
-          return;
-        }
+      const fall = setInterval(() => {
         posY += speed;
         item.style.top = posY + "px";
+
         if (posY > gameArea.clientHeight) {
-          window.clearInterval(fallTimer);
+          clearInterval(fall);
           item.remove();
         }
       }, 16);
 
-      function catchItem(event) {
-        if (caught) return;
-        caught = true;
-        if (event.cancelable) event.preventDefault();
-        window.clearInterval(fallTimer);
+      const catchHandler = (e) => {
+        e.preventDefault();
+        clearInterval(fall);
 
-        const itemRect = item.getBoundingClientRect();
-        const areaRect = gameArea.getBoundingClientRect();
-        const x = itemRect.left - areaRect.left;
-        const y = itemRect.top - areaRect.top;
+        const rect = item.getBoundingClientRect();
         item.remove();
 
-        if (isBomb) updateScore(-10, x, y, "#ef4444");
-        else updateScore(1, x, y, "#fde047");
-      }
-
-      item.addEventListener("pointerdown", catchItem, { passive: false });
-    }
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.style.opacity = "1";
-      window.setTimeout(() => { toast.style.opacity = "0"; }, 2500);
-    }
-
-    async function copyInviteLink(inviteLink) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(inviteLink);
-          showToast("¡Enlace copiado! Compártelo");
-          return;
+        if (isBomb) {
+          updateScore(-10, rect.left, rect.top, "#ef4444");
+        } else {
+          updateScore(1, rect.left, rect.top, "#fde047");
         }
-      } catch (error) {
-        console.warn("No se pudo copiar el enlace automáticamente:", error);
-      }
-      window.prompt("Copia este enlace para invitar a un amigo:", inviteLink);
+      };
+
+      item.addEventListener("touchstart", catchHandler, { passive: false });
+      item.addEventListener("mousedown", catchHandler);
     }
+
+    setInterval(spawnItem, 650);
 
     async function inviteFriend() {
-      const inviteLink = "https://t.me/Rabelmonedas_bot?startapp=" + encodeURIComponent(userId);
-      const shareText = "¡Atrapa todas las monedas que puedas en CazaMonedas! 🪙🔥";
-      const shareUrl = "https://t.me/share/url?url=" + encodeURIComponent(inviteLink) +
-        "&text=" + encodeURIComponent(shareText);
-
-      updateScore(50, Math.max(0, gameArea.clientWidth / 2 - 20), 20, "#34d399");
+      const inviteLink =
+        `https://t.me/Rabelmonedas_bot?startapp=${encodeURIComponent(userId)}`;
+      const shareText =
+        "¡Atrapa todas las monedas que puedas en CazaMonedas! 🪙🔥";
+      const shareUrl =
+        `https://t.me/share/url?url=${encodeURIComponent(inviteLink)}&text=${encodeURIComponent(shareText)}`;
 
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(shareUrl);
+      } else if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(inviteLink);
+          const toast = document.getElementById("toast");
+          toast.style.opacity = 1;
+          setTimeout(() => (toast.style.opacity = 0), 2500);
+        } catch (error) {
+          window.prompt("Copia este enlace para invitar a un amigo:", inviteLink);
+        }
       } else {
-        await copyInviteLink(inviteLink);
+        window.prompt("Copia este enlace para invitar a un amigo:", inviteLink);
       }
     }
-
-    inviteButton.addEventListener("click", inviteFriend);
-    window.setInterval(spawnItem, 650);
   </script>
 </body>
 </html>
 ```
+
